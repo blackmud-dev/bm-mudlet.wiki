@@ -39,7 +39,7 @@ Mudlet itself is feature-rich and extremely customizable. The [Mudlet Wiki](http
 
 ## BlackMUDlet UI
 
-The BlackMUDlet UI organizes and displays game-related information in a more persistent manner than the main console. All of the displayed information is generally available through the use of in-game commands such as `score`, `level, `attributes`, `time`, `group`, etc., but is updated automatically without actually typing these commands.
+The BlackMUDlet UI organizes and displays game-related information in a more persistent manner than the main console. All of the displayed information is generally available through the use of in-game commands such as `score`, `level`, `attributes`, `time`, `group`, etc., but is updated automatically without actually typing these commands.
 
 The UI is made up of a series of UI panels, all but one of which are anchored to the main Mudlet window by default.
 
