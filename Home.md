@@ -166,7 +166,7 @@ By default, the information tracked in the event log consists of:
   - Level gained or level lost.
   - Alignment shifts.
 
-Users may add their own custom entries by using the command `BlackMUDlet.GUI.EventLog.echo(\"log message\")` to track other events. It is currently not possible to query the log or perform statistics on the log entries.
+Users may add their own custom entries by using the command `BlackMUDlet.GUI.EventLog.echo("log message")` to track other events. It is currently not possible to query the log or perform statistics on the log entries.
 
 
 
