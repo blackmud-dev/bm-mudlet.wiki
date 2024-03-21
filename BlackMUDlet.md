@@ -1,4 +1,3 @@
-# BlackMUDlet
 
 BlackMUDlet is a [BlackMUD](www.blackmud.com) client package for the [Mudlet](https://www.mudlet.org/) MUD client.
 
@@ -12,7 +11,7 @@ Several methods for interacting with the UI, game, and map data are also include
 BlackMUDlet is powered by the Generic MUD Communication Protocol (GMCP), a JSON-based message format containing information sent directly from BlackMUD to the client outside of the usual game connection. This enables a reliable stream of game-related information without any complicated parsing of MUD output. The goal of BlackMUDlet is to integrate this stream of information into the Mudlet client via a basic UI such that any Mudlet user can benefit from it. BlackMUDlet explicitly avoids using this information to automate player actions.
 
 
-## New to Mudlet?
+# New to Mudlet?
 
 If you're new to Mudlet, the following short list of settings might be helpful:
 
@@ -37,7 +36,7 @@ If you're new to Mudlet, the following short list of settings might be helpful:
 Mudlet itself is feature-rich and extremely customizable. The [Mudlet Wiki](https://wiki.mudlet.org/) is comprehensive, and players can seek support on Discord for additional support.
 
 
-## BlackMUDlet UI
+# BlackMUDlet UI
 
 The BlackMUDlet UI organizes and displays game-related information in a more persistent manner than the main console. All of the displayed information is generally available through the use of in-game commands such as `score`, `level`, `attribute`, `time`, `group`, etc., but is updated automatically without actually typing these commands.
 
@@ -50,7 +49,7 @@ The UI is made up of a series of UI panels, all but one of which are anchored to
 The vertical and horizontal dividers may be adjusted with the mouse. Currently, all panels are organized around the "Communication" panel, and so **the Communication panel is the only panel that can be resized directly**. 
 
 
-### Status Bar
+## Status Bar
 
 The status bar summarizes a character's vitals, the in-game time, a small set of values about the character's worth and alignment, and the current combat target. The status bar is anchored to the bottom of the main console window, with a default appearance in a "compact" format:
 
@@ -81,11 +80,11 @@ Similarly, a more spacious layout is also available via `ui statusbar full`:
 These options may change over time as based on feedback and new game features.
 
 
-### Character Info
+## Character Info
 
 The character info window summarizes information about the currently connected character. It defaults to a floating window and contains four panels depicting a different category of information. Each of these panels can be collapsed to better accommodate different screen sizes and preferences, and the window itself may be arbitrarily resized, minimized, or dismissed entirely.
 
-#### Attributes
+### Attributes
 
 The attributes panel summarizes various stats about the current character's attributes that are available via the `score` and `attribute` commands.
 
@@ -104,7 +103,7 @@ Some long strings are automatically shortened to fit within the available space.
 
 This panel, and the others in this window, may be collapsed to make more room below by clicking its title bar.
 
-#### Spells & Conditions
+### Spells & Conditions
 
 <img align=right src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-spells.png">
 
@@ -115,19 +114,21 @@ The spells & conditions panel displays spells and conditions that affect the cur
   - Clicking on a missing spell will attempt to cast it on oneself.
   - Spells may be manually added and removed via the command `ui spellwatch spellname`.
 
-#### Group
+### Group
 
 <img align=left src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-group.png">
 
-The group panel displays the current group the character belongs to, including any charms currently under the character's control. Each group member has their current HP and MV percentages displayed, and these percentages are colored based on their values. Charms will appear below regular group members, and names will be truncated to 10 characters in order to preserve space.
+The group panel displays the current group the character belongs to, including any charms currently under the character's control. Each group member has their current HP and MV percentages displayed, and these percentages are colored based on their values, going from green to yellow to red. Charms will appear below regular group members, and names will be truncated to 11 characters in order to preserve space.
 
-The group panel also enables an action to be associated with a mouse click. Each player's name is a clickable link that will execute a custom command when clicked. The default action is `glance groupmember`, but may be set to a custom command via `ui groupaction command`. For example:
+The group panel also enables an action to be associated with a mouse click. Each player's name is a clickable link that will execute a custom command when clicked. The default action is `glance groupmember`, but may be set to a custom command via `ui groupaction command`. 
+
+For example:
 
   - `ui groupaction rescue` will cause the command `rescue groupmember` to be sent on click.
   - `ui groupaction cast 'heal'` will cause the command `cast 'heal' groupmember` to be sent on click.
 
 
-#### Combat
+### Combat
 
 <img align=right src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-combat.png">
 
@@ -140,7 +141,7 @@ The combat panel summarizes the current combat actions that the player is taking
 - You may click on a given health guage to send the command `kill x.target` where `x.target` _should_ represent the chosen target.
 
 
-### Game/World Info
+## Game/World Info
 
 The game info / world info panel occupies the top right corner of the UI and contains a series of tabs for various bits of information about the game/world. At install, this panel should default to the UI Help panel, which provides a brief overview of the commands one can use to interact with the UI.
 
@@ -148,9 +149,9 @@ The game info / world info panel occupies the top right corner of the UI and con
   - **World Map** - Displays a graphical world map. Mudlet does not provide utilities for scaling or interacting with the image, so this tab is of limited utility at the moment.
   - **Event Log**: Keeps a timestamped history of potentially useful information.
   - **UI Help**: Persistent display for the output of the `ui help` command.
-  - **GMCP**: Displays the current GMCP data provided by the game. This is the raw data that powers the UI.
+  - **GMCP**: Displays the current GMCP data provided by the game. BlackMUDlet is effectively just a method for visualizing this data.
 
-#### Event Log
+### Event Log
 
 The event log tracks a small number of events that happen in game so that the player may refer to them in the future.
 
@@ -170,7 +171,7 @@ Users may add their own custom entries by using the command `BlackMUDlet.GUI.Eve
 
 
 
-### Communication
+## Communication
 
 The communication window duplicates the various channels for communication within the game and presents them in a tabbed container for easy filtering.
 
@@ -192,7 +193,7 @@ The communication panel also serves an additional important role. Both the statu
 
 
 
-## BlackMUDlet Mapper
+# BlackMUDlet Mapper
 
 Mudlet comes with built-in mapping utilities, but relies on a user script to connect game data to the map. The default "generic_mapper" script that comes with Mudlet is not sufficient to map BlackMUD out of the box. BlackMUDlet Mapper replaces the "generic_mapper" with a purpose-built mapping script that should all players to map the world without any additional scripting. 
 
@@ -209,7 +210,7 @@ Not all exits and rooms in the world fit nicely on a map, and you may need to ma
 At the time of writing, special exits (e.g., `enter building`) are not supported by the Mapper.
 
 
-### Using the Mapper
+## Using the Mapper
 
 The BlackMUDlet Mapper is controlled via a set of four options, one of which controls overall mapping behavior, and three of which dictate how new rooms are placed into an existing map. These options may be controlled by clicking on the buttons underneath the map, or via the command line.
 
@@ -234,7 +235,7 @@ The BlackMUDlet Mapper is controlled via a set of four options, one of which con
     - `map areamode keep` - Always place new rooms in the current area. Rooms can be manually moved between areas via the right click menu in the Mudlet UI.
 
 
-### Starting the Mapper from an Unmapped Room
+## Starting the Mapper from an Unmapped Room
 
 The Mapper is only capable of expanding the map from a known mapped location. If you wish to begin mapping from a room that is not currently in your map, then you will need to manually add this room to your map to get started. We can use the Mudlet UI to create and place a new room in our desired location, and then tell the Mapper to get started from this newly mapped room.
 
@@ -251,7 +252,7 @@ The Mapper is only capable of expanding the map from a known mapped location. If
 When mapping a new area, it may be desirable to create this map in a new dedicated area of your map. See the Map Utils section for advice on creating a new area in your map.
 
 
-### Map Utils
+## Map Utils
 
 The BlackMUDlet Mapper provides some additional utilities for interacting with your maps.
 
@@ -277,24 +278,24 @@ The BlackMUDlet Mapper provides some additional utilities for interacting with y
      - .path: Force speedwalk the given path (e.g. .3n8w).
      - ~path: Force speedwalk the given path in reverse (e.g. ~3n8w -> .8e3s).
 
-## Other Features
+# Other Features
 
 In addition to the core UI and Mapper modules, BlackMUDlet is preconfigured with a small number of additional utilities.
 
 
-### Numpad Navigation
+## Numpad Navigation
 
 BlackMUDlet defines keybindings for the numpad on a full size keyboard. When NumLock is active, the NumPad may be used to automatically send direction commands to the MUD. BlackMUD does not support diagonal movement, but the corner keys will, e.g., send `north` `east` as two commands. The `-` and `+` can be used for vertical movement.
 
 
-### Package management
+## Package management
 
 BlackMUDlet will check for updates each time you enter the game. You may be prompted to install an update when one is available. An Update tab should appear, or you will be prompted to type `ui update` to install such an update. 
 
 BlackMUDlet makes every attempt to be self-contained. All variables should be defined within the BlackMUDlet table, and every effort has been made to ensure the package can be uninstalled gracefully. If you wish to extend or alter the functionality of BlackMUDlet, you may wish to do so outside of the BlackMUDlet folders within Mudlet, as these may be replaced during updates.
 
 
-## GMCP
+# GMCP
 
 No formal documentation on the GMCP data format used by BlackMUD currently exists. The GMCP tab within the UI allows the current GMCP data to be inspected. Most of the data is self-explanatory and can be accessed via scripts, triggers, aliases, etc. within Mudlet directly. For example:
 
@@ -307,8 +308,7 @@ will echo "My name is _yourname_!" to the main console.
 Questions or suggestions on the GMCP data can be made on the BlackMUD Discord.
 
 
-
-## Contributing
+# Contributing
 
 BlackMUDlet was developed inside the Mudlet client as a native Mudlet module/package. The repository can be cloned inside a clean Mudlet profile directory (e.g. "BlackMUDlet Dev") with the "allow server to install script packages" option disabled. Once cloned, BlackMUDlet.mpackage should be installed _as a module_ within the profile. When installed as a module, Mudlet will automatically write script changes for BlackMUDlet back into the BlackMUDlet.mpackage archive when the profile closes. This repository contains both the standalone mpackage and the extracted contents of this archive so that diffs can be reviewed. Both the archive and the extracted contents should always be in sync.
 
@@ -316,7 +316,7 @@ Alternatively, changes can be requested and negotiated on the BlackMUD Discord s
 
 
 
-## Acknowledgements
+# Acknowledgements
 
 BlackMUDlet makes use of the [Embedded Multi Console Object (EMCO)](https://github.com/demonnic/EMCO), a part of [MDK](https://github.com/demonnic/MDK), by [Damian Monogue / demonnic](https://github.com/demonnic).
 
