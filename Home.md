@@ -7,12 +7,12 @@ BlackMUDlet consists of two primary components:
 1. BlackMUDlet UI: A User Interface for displaying game-related information on a series of informational panels.
 1. BlackMUDlet Mapper: A mapping script to enable mapping using Mudlet's built-in mapping tools.
 
-Along with several methods for interacting with the UI, game, and map data.
+Several methods for interacting with the UI, game, and map data are also included within the package.
 
 BlackMUDlet is powered by the Generic MUD Communication Protocol (GMCP), a JSON-based message format containing information sent directly from BlackMUD to the client outside of the usual game connection. This enables a reliable stream of game-related information without any complicated parsing of MUD output. The goal of BlackMUDlet is to integrate this stream of information into the Mudlet client via a basic UI such that any Mudlet user can benefit from it. BlackMUDlet explicitly avoids using this information to automate player actions.
 
 
-## Mudlet
+## New to Mudlet?
 
 If you're new to Mudlet, the following short list of settings might be helpful:
 
@@ -31,7 +31,10 @@ If you're new to Mudlet, the following short list of settings might be helpful:
   - You can disable the auto-install of the server package if you prefer:
      - Options -> Preferences -> General > Miscellaneous
 
-Mudlet is feature-rich and extremely customizable. The [Mudlet Wiki](https://wiki.mudlet.org/) is comprehensive, and players can seek support on Discord for additional help.
+  - Mudlet uses Lua for native scripting and *regular expressions* (regex) to pattern match triggers and aliases. Regex are incredibly powerful, but have a steeper learning curve than the patterns used by many other MUD clients.
+    - [www.regex101.com](www.regex101.com) is a useful tool for developing and testing regex patterns.
+
+Mudlet itself is feature-rich and extremely customizable. The [Mudlet Wiki](https://wiki.mudlet.org/) is comprehensive, and players can seek support on Discord for additional support.
 
 
 ## BlackMUDlet UI
