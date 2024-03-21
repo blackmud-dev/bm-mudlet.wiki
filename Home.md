@@ -4,8 +4,8 @@ BlackMUDlet is a [BlackMUD](www.blackmud.com) client package for the [Mudlet](ht
 
 BlackMUDlet consists of two primary components:
 
-1. BlackMUDlet UI: A User Interface for displaying game-related information on a series of informational panels.
-1. BlackMUDlet Mapper: A mapping script to enable mapping using Mudlet's built-in mapping tools.
+1. [BlackMUDlet UI](https://github.com/blackmud-dev/bm-mudlet/wiki/Home/_edit#blackmudlet-ui): A User Interface for displaying game-related information on a series of informational panels.
+1. [BlackMUDlet Mapper](https://github.com/blackmud-dev/bm-mudlet/wiki/Home/_edit#blackmudlet-mapper): A mapping script to enable mapping using Mudlet's built-in mapping tools.
 
 Several methods for interacting with the UI, game, and map data are also included within the package.
 
@@ -124,7 +124,7 @@ The group panel displays the current group the character belongs to, including a
 The group panel also enables an action to be associated with a mouse click. Each player's name is a clickable link that will execute a custom command when clicked. The default action is `glance groupmember`, but may be set to a custom command via `ui groupaction command`. For example:
 
   - `ui groupaction rescue` will cause the command `rescue groupmember` to be sent on click.
-  - `ui groupaction cast 'heal'` will cause the command `cast 'heal' groupmember'` to be sent on click.
+  - `ui groupaction cast 'heal'` will cause the command `cast 'heal' groupmember` to be sent on click.
 
 
 #### Combat
@@ -144,7 +144,7 @@ The combat panel summarizes the current combat actions that the player is taking
 
 The game info / world info panel occupies the top right corner of the UI and contains a series of tabs for various bits of information about the game/world. At install, this panel should default to the UI Help panel, which provides a brief overview of the commands one can use to interact with the UI.
 
-  - **Mapper** - Displays the current map. See the Mapper section below for more details.
+  - **Mapper** - Displays the current map. See the [BlackMUDlet Mapper](https://github.com/blackmud-dev/bm-mudlet/wiki/Home/_edit#blackmudlet-mapper) section below for more details.
   - **World Map** - Displays a graphical world map. Mudlet does not provide utilities for scaling or interacting with the image, so this tab is of limited utility at the moment.
   - **Event Log**: Keeps a timestamped history of potentially useful information.
   - **UI Help**: Persistent display for the output of the `ui help` command.
@@ -188,30 +188,110 @@ Because the communication window will capture _all_ communication, including NPC
 
 These setting should persist across profile restarts.
 
-The communication also serves an additional important role. Both the status bar and the world info panels are anchored to the communication panel and automatically resize themselves based on the size and position of the communication panel. To resize the horizontal or vertical dividers within the UI, you must do so by resizing the communication panel.
+The communication panel also serves an additional important role. Both the status bar and the world info panels are anchored to the communication panel and automatically resize themselves based on the size and position of the communication panel. To resize the horizontal or vertical dividers within the UI, you must do so by resizing the communication panel.
 
 
 
 ## BlackMUDlet Mapper
 
-The Mapper uses GMCP room data to track your position in game and to display it on a map when possible. When map creation is enabled, the Mapper will attempt to link any new room you visit into your existing map based on the provided exit data. For example, if you enter a new room that has a south exit to a known room, the Mapper will attempt to place the new room to the north of the known room, if possible. Not all exits in the world fit nicely on a map, and you may need to manually adjust things as you expand your view of the world.
+Mudlet comes with built-in mapping utilities, but relies on a user script to connect game data to the map. The default "generic_mapper" script that comes with Mudlet is not sufficient to map BlackMUD out of the box. BlackMUDlet Mapper replaces the "generic_mapper" with a purpose-built mapping script that should all players to map the world without any additional scripting. 
+
+If no map is present when a profile is loaded, the Mapper will attempt to load a default starting map, and the player's movement within the mapped area will be tracked automatically. Note that in-game factors, such as a lack of light, closed doors, physical ailments, or other forces may influence the behavior of the Mapper.
+
+<p align="center">
+  <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper.png">
+</p>
+
+The Mapper uses GMCP room data to track your position in game and to display it on a map when possible. When map creation is enabled, the Mapper will attempt to link any new room you visit into your existing map based on the provided exit data. For example, if you enter a new room that has a south exit to a known room, the Mapper will attempt to place the new room to the north of the known room, if possible.
+
+Not all exits and rooms in the world fit nicely on a map, and you may need to manually adjust things as you expand your view of the world. You may also wish to manually move rooms to and from different "areas" within your map. You can interact with the map in a variety of ways using the mouse and right click menus. Just be careful not to double click on rooms unintentionally.
+
+At the time of writing, special exits (e.g., `enter building`) are not supported by the Mapper.
+
 
 ### Using the Mapper
 
+The BlackMUDlet Mapper is controlled via a set of four options, one of which controls overall mapping behavior, and three of which dictate how new rooms are placed into an existing map. These options may be controlled by clicking on the buttons underneath the map, or via the command line.
+
+  - **Map Mode**: This is the primary setting that turns mapping on and off. Because there are no facilities to undo changes to a map, it is expected that enabling map creation will be an intentional act by the player to explore and document an area. In most circumstances, and especially when in well-travelled locations, a player is likely to prefer that the Mapper simply track their movement within the world.
+    - `map mapmode off` - Turn mapping off entirely. Incoming room data will be ignored and movement will not be tracked on the map.
+    - `map mapmode follow` - Your position on the will be tracked across known areas, but no changes to the map will be made. This is intended to be a safe setting when not actively mapping a new area. You may still manually edit your maps via the Mudlet UI.
+    - `map mapmode update` - The mapper will update the information for any room you enter, but will not place new rooms into the map. This is useful to remap known rooms if something changes, such as the discovery of a hidden door or if the game data itself changes.
+    - `map mapmode create` - The mapper will attempt to place any new rooms into the existing map where such a connection is possible. The placement of new rooms is configurable by the other Mapper options.
+
+  - **Room Creation Mode**: Not all areas of the world are built to the same scale, which means that gaps and overlapping rooms are inevitable. This option controls how the Mapper will respond when the logical place for a room is already occupied by a different room.
+    - `map createmode skip` - If a room cannot cannot be placed in the expected spot, then skip placing the room. This may interrupt the mapping process until you re-enter a room that exists on the map.
+    - `map createmode warn` - The same behavior as `skip`, but will echo a warning to the screen for visibility.
+    - `map createmode stretch` - Will forcibly move ***all*** rooms (on all levels) in the map as needed to make space for the new room. This mimics the behavior of the "generic_mapper" script. On small maps, such as a standalone city map, this may be a helpful feature. On large maps, this may quickly shift hundreds of rooms out of their correct positions. It is recommended to enable this with caution and to move slowly while active.
+    - `map createmode overlap` - Places the room on top of the existing room. This setting is not recommended primarily due to the fact that Mudlet's built-in UI makes dealing with multiple stacked rooms difficult.
+
+  - **Exit Mode**: Regular directional exits are depicted on the map via lines or arrows. In large maps, it can be difficult to see unmapped exit stubs, so the Mapper supports the creation of highlighted placeholder rooms, which represent known rooms that the player has not yet mapped. These provide a visual hint of where further exploration may be done. 
+    - `map exitmode stubs` - The mapper will create exit "stubs" for each unexplored exit.
+    - `map exitmode rooms` - The mapper will create and place a highlighted placeholder room at each exit.
+
+  - **Area Placement**: While Mudlet only supports a single "map", a map may contain many "areas". Much like there is one game "world" with many "zones". The mapper can use area information provided by the game to automatically place newly created or updated rooms into the game-defined area.
+    - `map areamode auto` - Automatically create and place rooms in the game-defined area. Note that this may not match a player's colloquial view of the game world. Furthermore, such game-defined classification may change as time goes.
+    - `map areamode keep` - Always place new rooms in the current area. Rooms can be manually moved between areas via the right click menu in the Mudlet UI.
+
+
+### Starting the Mapper from an Unmapped Room
+
+The Mapper is only capable of expanding the map from a known mapped location. If you wish to begin mapping from a room that is not currently in your map, then you will need to manually add this room to your map to get started. We can use the Mudlet UI to create and place a new room in our desired location, and then tell the Mapper to get started from this newly mapped room.
+
+  1. Right click on a blank area of the map and switch to editing mode, if needed.
+    - In editing mode the right click context menu has several options for editing your map.
+    - You can hold down the `alt` key to grab and drag the map with the mouse.
+  1. Ensure no rooms are currently selected.
+  1. Right click on a blank spot where you would like to start mapping and select "Create new room here".
+  1. Right click new room and choose "BlackMUDlet: Populate with current room"
+    - This will populate the selected room with the current room data.
+  1. Your newly placed room should now be populated and synced with your current location.
+  1. Start exploring (make sure Map Mode is set to create new rooms).
+
+When mapping a new area, it may be desirable to create this map in a new dedicated area of your map. See the Map Utils section for advice on creating a new area in your map.
+
+
 ### Map Utils
 
+The BlackMUDlet Mapper provides some additional utilities for interacting with your maps.
 
+  - **Map Management**: While the Mapper will automate the creation and placement of rooms, it is likely that players will need to create their own areas  to help organize their maps. Different area maps can be accessed via the pulldown menu under the map display.
+    - `map addarea areaname` - Adds a new area with the specified name.
+    - `map removearea areaname` Removes the specified area, if empty.
+    - `map force removearea areaname` Remove the specified area, even if non-empty. This cannot be undone.
 
+  - **Map Information**: Several commands be used to view information about your map.
+    - `map areas` -  List the current areas in the map. Click on an area name to see the rooms in that area.
+    - `map rooms areaname` - List all rooms in the specified area.
+    - `map find name` - List all mapped room names containing the target name.
+    - `map path room#` - Compute a speedwalk path from current room to the specified room. Note that this path may not be intuitive, but should be a shortest path (ignoring movement cost).
+    - `map path start# end#` - Compute a speedwalk path between the two specified rooms.
 
+  - **Navigation**
+    <img align=right src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-speedwalk.png">
+    - Mapper Speedwalk - If you double click on a room in your map, the Mapper will attempt to walk you to the selected room, halting if anything unexpected occurs, such as a loss of vision. You may need to manually open doors. The speedwalk can be aborted by entering an off-path room, or by sitting/resting and double clicking on the current room. Progress on a Mapper speedwalk is depicted via a highlighted path. This path will be the same one returned by `map path room#`.
+
+    - `map goto room#` - Will initiate a Mapper speedwalk to the specified room. This is identical to double clicking the room on the map.
+
+    - Manual Speedwalk - Two aliases are defined to allow 'traditional" speedwalks that do not rely on the Mapper in any way. 
+     - .path: Force speedwalk the given path (e.g. .3n8w).
+     - ~path: Force speedwalk the given path in reverse (e.g. ~3n8w -> .8e3s).
 
 ## Other Features
 
-### 
+In addition to the core UI and Mapper modules, BlackMUDlet is preconfigured with a small number of additional utilities.
 
-### Package management
 
 ### Numpad Navigation
 
+BlackMUDlet defines keybindings for the numpad on a full size keyboard. When NumLock is active, the NumPad may be used to automatically send direction commands to the MUD. BlackMUD does not support diagonal movement, but the corner keys will, e.g., send `north` `east` as two commands. The `-` and `+` can be used for vertical movement.
+
+
+### Package management
+
+BlackMUDlet will check for updates each time you enter the game. You may be prompted to install an update when one is available. An Update tab should appear, or you will be prompted to type `ui update` to install such an update. 
+
+BlackMUDlet makes every attempt to be self-contained. All variables should be defined within the BlackMUDlet table, and every effort has been made to ensure the package can be uninstalled gracefully. If you wish to extend or alter the functionality of BlackMUDlet, you may wish to do so outside of the BlackMUDlet folders within Mudlet, as these may be replaced during updates.
 
 
 ## GMCP
@@ -233,3 +313,11 @@ Questions or suggestions on the GMCP data can be made on the BlackMUD Discord.
 BlackMUDlet was developed inside the Mudlet client as a native Mudlet module/package. The repository can be cloned inside a clean Mudlet profile directory (e.g. "BlackMUDlet Dev") with the "allow server to install script packages" option disabled. Once cloned, BlackMUDlet.mpackage should be installed _as a module_ within the profile. When installed as a module, Mudlet will automatically write script changes for BlackMUDlet back into the BlackMUDlet.mpackage archive when the profile closes. This repository contains both the standalone mpackage and the extracted contents of this archive so that diffs can be reviewed. Both the archive and the extracted contents should always be in sync.
 
 Alternatively, changes can be requested and negotiated on the BlackMUD Discord server. 
+
+
+
+## Acknowledgements
+
+BlackMUDlet makes use of the [Embedded Multi Console Object (EMCO)](https://github.com/demonnic/EMCO), a part of [MDK](https://github.com/demonnic/MDK), by [Damian Monogue / demonnic](https://github.com/demonnic).
+
+BlackMUDlet was developed with the support and input of the admins, immortals, and players of BlackMUD.
