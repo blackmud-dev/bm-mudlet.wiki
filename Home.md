@@ -39,7 +39,7 @@ Mudlet itself is feature-rich and extremely customizable. The [Mudlet Wiki](http
 
 ## BlackMUDlet UI
 
-The BlackMUDlet UI organizes and displays game-related information in a more persistent manner than the main console. All of the displayed information is generally available through the use of in-game commands such as `score`, `level`, `attributes`, `time`, `group`, etc., but is updated automatically without actually typing these commands.
+The BlackMUDlet UI organizes and displays game-related information in a more persistent manner than the main console. All of the displayed information is generally available through the use of in-game commands such as `score`, `level`, `attribute`, `time`, `group`, etc., but is updated automatically without actually typing these commands.
 
 The UI is made up of a series of UI panels, all but one of which are anchored to the main Mudlet window by default.
 
@@ -87,13 +87,26 @@ The character info window summarizes information about the currently connected c
 
 #### Attributes
 
-<img align=right src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-attributes.png">
+The attributes panel summarizes various stats about the current character's attributes that are available via the `score` and `attribute` commands.
 
-The attributes panel summarizes the current character's name, race, class, size, stats and worth. Modifiers to base stats are also depicted when relevant.
+<img align=left src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-attributes.png">
+
+Some of the information contained here is duplicated from the status bar, but in a more complete format: 
+
+  - Name,
+  - Class, Race and Size,
+  - Stats (with modifiers when applicable),
+  - Alignment and entrophatic nature,
+  - Carried gold and bank balance,
+  - Experience.
+
+Some long strings are automatically shortened to fit within the available space.
+
+This panel, and the others in this window, may be collapsed to make more room below by clicking its title bar.
 
 #### Spells & Conditions
 
-<img align=left src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-spells.png">
+<img align=right src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-spells.png">
 
 The spells & conditions panel displays spells and conditions that affect the current character. Each spell is annotated with the number of in-game hours the spell well persist for. Additionally, the panel is capable of tracking a series of "watched" spells. Any spell on the watchlist will appear green when affecting the character, and be displayed under a heading "Missing:' in yellow when not affecting the character. Spells that are close to fading will be displayed in yellow, and some debuffs may appear in red. 
 
@@ -104,9 +117,9 @@ The spells & conditions panel displays spells and conditions that affect the cur
 
 #### Group
 
-<img align=right src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-group.png">
+<img align=left src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-group.png">
 
-The group panel displays the current group the character belongs to, including any charms currently under the character's control. Each group member has their current HP and MV percentages displayed, and these percentages are colored based on their values.
+The group panel displays the current group the character belongs to, including any charms currently under the character's control. Each group member has their current HP and MV percentages displayed, and these percentages are colored based on their values. Charms will appear below regular group members, and names will be truncated to 10 characters in order to preserve space.
 
 The group panel also enables an action to be associated with a mouse click. Each player's name is a clickable link that will execute a custom command when clicked. The default action is `glance groupmember`, but may be set to a custom command via `ui groupaction command`. For example:
 
@@ -116,7 +129,7 @@ The group panel also enables an action to be associated with a mouse click. Each
 
 #### Combat
 
-<img align=left src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-combat.png">
+<img align=right src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/charinfo-combat.png">
 
 The combat panel summarizes the current combat actions that the player is taking part in. Health bars for up to 8 targets will be displayed. Note that some visible combat actions may not be reflected, as not all data is reliably communicated to the UI. In general, the following information is depicted:
 
