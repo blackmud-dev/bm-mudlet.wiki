@@ -60,7 +60,7 @@ The status bar summarizes a character's vitals, the in-game time, a small set of
 
 - The clock displays the current in game time, as well as the calendar date. By default, the clock will begin to flash at when the minutes are :54 to notify of the incoming tick. This behavior can be disabled with the command `ui ticknotice off`. Clicking this panel will send the `time` command to the game.
 - The character's position is displayed (e.g., standing, sleeping), and if mounted, will show your mount's HP and MV as well.
-- Current character gold and and alignment. Click this panel will send the `score` command to the game.
+- Current character gold and and alignment. Clicking this panel will send the `score` command to the game.
 - Current combat target and their current HP.
 - A health gauge, mana gauge, movement gauge, and experience gauge.
   - The command `ui mana off` will toggle the mana bar for characters that do not use mana.
