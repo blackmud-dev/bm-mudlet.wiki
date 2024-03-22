@@ -1,6 +1,6 @@
 # BlackMUDlet
 
-BlackMUDlet is a [BlackMUD](www.blackmud.com) client package for the [Mudlet](https://www.mudlet.org/) MUD client.
+BlackMUDlet is a [BlackMUD](https://www.blackmud.com) client package for the [Mudlet](https://www.mudlet.org/) MUD client.
 
 BlackMUDlet consists of two primary components:
 
