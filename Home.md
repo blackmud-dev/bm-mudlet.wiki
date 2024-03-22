@@ -276,8 +276,8 @@ The BlackMUDlet Mapper provides some additional utilities for interacting with y
     - `map goto room#` - Will initiate a Mapper speedwalk to the specified room. This is identical to double clicking the room on the map.
 
     - Manual Speedwalk - Two aliases are defined to allow 'traditional" speedwalks that do not rely on the Mapper in any way. 
-     - .path: Force speedwalk the given path (e.g. .3n8w).
-     - ~path: Force speedwalk the given path in reverse (e.g. ~3n8w -> .8e3s).
+      - `.path`: Force speedwalk the given path (e.g. `.3n8w`).
+      - `~path`: Force speedwalk the given path in reverse (e.g. `~3n8w` will do `.8e3s`).
 
 # Other Features
 
