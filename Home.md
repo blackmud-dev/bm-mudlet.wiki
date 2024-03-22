@@ -4,8 +4,8 @@ BlackMUDlet is a [BlackMUD](https://www.blackmud.com) client package for the [Mu
 
 BlackMUDlet consists of two primary components:
 
-1. [BlackMUDlet UI](https://github.com/blackmud-dev/bm-mudlet/wiki/Home/_edit#blackmudlet-ui): A User Interface for displaying game-related information on a series of informational panels.
-1. [BlackMUDlet Mapper](https://github.com/blackmud-dev/bm-mudlet/wiki/Home/_edit#blackmudlet-mapper): A mapping script to enable mapping using Mudlet's built-in mapping tools.
+1. [BlackMUDlet UI](#blackmudlet-ui): A User Interface for displaying game-related information on a series of informational panels.
+1. [BlackMUDlet Mapper](#blackmudlet-mapper): A mapping script to enable mapping using Mudlet's built-in mapping tools.
 
 Several methods for interacting with the UI, game, and map data are also included within the package.
 
@@ -146,7 +146,7 @@ The combat panel summarizes the current combat actions that the player is taking
 
 The game info / world info panel occupies the top right corner of the UI and contains a series of tabs for various bits of information about the game/world. At install, this panel should default to the UI Help panel, which provides a brief overview of the commands one can use to interact with the UI.
 
-  - **Mapper** - Displays the current map. See the [BlackMUDlet Mapper](https://github.com/blackmud-dev/bm-mudlet/wiki/Home/_edit#blackmudlet-mapper) section below for more details.
+  - **Mapper** - Displays the current map. See the [BlackMUDlet Mapper](https://github.com/blackmud-dev/bm-mudlet/wiki#blackmudlet-mapper) section below for more details.
   - **World Map** - Displays a graphical world map. Mudlet does not provide utilities for scaling or interacting with the image, so this tab is of limited utility at the moment.
   - **Event Log**: Keeps a timestamped history of potentially useful information.
   - **UI Help**: Persistent display for the output of the `ui help` command.
