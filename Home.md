@@ -257,7 +257,7 @@ When mapping a new area, it may be desirable to create this map in a new dedicat
 
 The following guide quickly shows the process of creating a new map for the Cavalier's Guild.
 
-#### Step 1: Create the new area:
+#### Step 1: Create the new area
 <p align="center">
   <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea1.png">
 </p>
