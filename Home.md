@@ -29,7 +29,7 @@ If you're new to Mudlet, the following short list of settings might be helpful:
     - `take meat;;eat meat` will not
       
   - You can disable the auto-install of the server package if you prefer:
-     - Options -> Preferences -> General > Miscellaneous
+     - _Options -> Preferences -> General > Miscellaneous_
 
   - Mudlet uses Lua for native scripting and *regular expressions* (regex) to pattern match triggers and aliases. Regex are incredibly powerful, but have a steeper learning curve than the patterns used by many other MUD clients.
     - [www.regex101.com](www.regex101.com) is a useful tool for developing and testing regex patterns.
