@@ -285,7 +285,7 @@ Ensure that no rooms are currently selected. Right click on a blank area of the 
   <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea4.png">
 </p>
 
-Ensure that mapping is turned and right click on your newly placed room, then selection "Populate with current room". You probably want area mode set to keep your newly placed room in the current area too.
+Ensure that mapping is turned and right click on your newly placed room, then select "Populate with current room". You probably want area mode set to keep your newly placed room in the current area too.
 
 #### Step 5: Start exploring
 
