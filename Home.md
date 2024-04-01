@@ -285,7 +285,7 @@ Ensure that no rooms are currently selected. Right click on a blank area of the 
   <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea4.png">
 </p>
 
-Ensure that mapping is turned and right click on your newly placed room, then select "Populate with current room". You probably want area mode set to keep your newly placed room in the current area too.
+Make sure you are standing in the desired room, ensure that mapping is turned on, then right click on your newly placed room and select "Populate with current room". You will probably want area mode set to keep your newly placed room in the current area.
 
 #### Step 5: Start exploring
 
@@ -293,7 +293,7 @@ Ensure that mapping is turned and right click on your newly placed room, then se
   <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea5.png">
 </p>
 
-Your room should be updated to match your surroundings and you're ready to keep exploring. Once you have your bearings, you can always use the map UI itself to reposition and move rooms to a new area, or to edit things like room color, symbols, doors, etc.
+Your new room should be updated to match your surroundings and you're ready to keep exploring. Once you have your bearings, you can always use the map UI itself to reposition and move rooms to a new area, or to edit things like room color, symbols, doors, etc.
 
 
 
