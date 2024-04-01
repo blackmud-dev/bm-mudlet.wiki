@@ -355,7 +355,7 @@ Questions or suggestions on the GMCP data can be made on the BlackMUD Discord.
 
 # Contributing
 
-BlackMUDlet was developed inside the Mudlet client as a native Mudlet module/package. The repository can be cloned inside a clean Mudlet profile directory (e.g. "BlackMUDlet Dev") with the "allow server to install script packages" option disabled. Once cloned, BlackMUDlet.mpackage should be installed _as a module_ within the profile. When installed as a module, Mudlet will automatically write script changes for BlackMUDlet back into the BlackMUDlet.mpackage archive when the profile closes. This repository contains both the standalone mpackage and the extracted contents of this archive so that diffs can be reviewed. Both the archive and the extracted contents should always be in sync.
+BlackMUDlet was developed inside the Mudlet client as a native Mudlet module/package. The repository can be cloned inside a clean Mudlet profile directory (e.g. "BlackMUDlet Dev") with the "allow server to install script packages" option disabled. Once cloned, _BlackMUDlet.mpackage_ should be installed _as a module_ within the profile. When installed as a module, Mudlet will automatically write script changes for BlackMUDlet back into the BlackMUDlet.mpackage archive when the profile closes. This repository contains both the standalone mpackage and the extracted contents of this archive so that diffs can be reviewed. It is intended that both the .mpackage archive and the extracted contents should always be in sync within the repository.
 
 Alternatively, changes can be requested and negotiated on the BlackMUD Discord server. 
 
