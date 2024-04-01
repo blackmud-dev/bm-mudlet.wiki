@@ -255,7 +255,7 @@ When mapping a new area, it may be desirable to create this map in a new dedicat
 
 ### A Walkthrough
 
-The following guide quickly shows the process of creating a new map for the Cavalier's Guild.
+The following guide quickly shows the process of creating a new map for the Cavalier's Guild, an area behind a special exit. Upon typing `enter castle` the mapper may not be able to deduce where the new room should be placed. The guild hall is a different scale than its surrounding area and is best placed in a separate dedicated map. The process described here can be used to start mapping from any currently unmapped room.
 
 #### Step 1: Create the new area
 <p align="center">
