@@ -253,6 +253,50 @@ The Mapper is only capable of expanding the map from a known mapped location. If
 When mapping a new area, it may be desirable to create this map in a new dedicated area of your map. See the Map Utils section for advice on creating a new area in your map.
 
 
+### A Walkthrough
+
+The following guide quickly shows the process of creating a new map for the Cavalier's Guild.
+
+#### Step 1: Create the new area:
+<p align="center">
+  <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea1.png">
+</p>
+
+Use the provided alias `map addarea` to create the desired area if it does not exist.
+
+#### Step 2: Switch mapper to the new area
+<p align="center">
+  <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea2.png">
+</p>
+
+Switch the map view to your newly created area using the pulldown menu.
+
+#### Step 3: Create a new empty room
+
+<p align="center">
+  <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea3.png">
+</p>
+
+Ensure that no rooms are currently selected. Right click on a blank area of the map and right click, enter edit mode if necessary. From the context menu, select "Create new room here".
+
+#### Step 4: Populate the new room
+
+<p align="center">
+  <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea4.png">
+</p>
+
+Ensure that mapping is turned and right click on your newly placed room, then selection "Populate with current room". You probably want area mode set to keep your newly placed room in the current area too.
+
+#### Step 5: Start exploring
+
+<p align="center">
+  <img width=600 src="https://raw.githubusercontent.com/blackmud-dev/bm-mudlet/main/screenshot/mapper-addarea5.png">
+</p>
+
+Your room should be updated to match your surroundings and you're ready to keep exploring. Once you have your bearings, you can always use the map UI itself to reposition and move rooms to a new area, or to edit things like room color, symbols, doors, etc.
+
+
+
 ## Map Utils
 
 The BlackMUDlet Mapper provides some additional utilities for interacting with your maps.
